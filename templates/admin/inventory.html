@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Inventory control</h2><p>Track stock levels, adjust counts and audit every movement.</p></div>
+  <div class="admin-actions"><button type="button" class="btn btn-primary" id="openAdjust"><svg class="icon"><use href="#i-plus"></use></svg> Adjust stock</button></div>
+</div>
+<div class="stat-grid" id="inventoryStats">
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+</div>
+<section class="panel">
+  <div class="tab-strip"><button type="button" class="is-active" data-inv-tab="stock">Stock levels</button><button type="button" data-inv-tab="history">Movement history</button></div>
+  <div class="admin-toolbar" style="margin:14px;margin-bottom:0">
+    <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="inventorySearch" placeholder="Search product or SKU…" autocomplete="off"></div>
+    <select class="select" id="inventoryStatus" aria-label="Filter stock status">
+      <option value="">All stock</option><option value="in">Healthy</option><option value="low">Low stock</option><option value="out">Out of stock</option>
+    </select>
+    <button type="button" class="btn btn-outline btn-sm" id="resetInventory">Reset</button>
+    <div class="spacer"></div><span class="small muted" id="inventoryCount">Loading…</span>
+  </div>
+  <div class="panel-body tight" id="inventoryContent"><div class="loading-row"><span class="spinner"></span> Loading inventory…</div></div>
+  <div id="inventoryPagination"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-inventory.js' %}" defer></script>{% endblock %}

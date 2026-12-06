@@ -1,0 +1,89 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>{{ page_title|default:"Admin" }} · VoltEdge Admin</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="admin-body" data-page="{{ active|default:'' }}">
+  {% include "partials/icons.html" %}
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+      <a class="admin-brand" href="/admin-panel/">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/></svg></span>
+        <span class="admin-brand-text">Volt<span>Edge</span><small>Control room</small></span>
+      </a>
+      <nav class="admin-nav">
+        <div class="admin-nav-group">
+          <span class="admin-nav-label">Overview</span>
+          <a href="/admin-panel/" data-nav="dashboard"><svg class="icon"><use href="#i-grid"></use></svg> Dashboard</a>
+          <a href="/admin-panel/orders/" data-nav="orders"><svg class="icon"><use href="#i-box"></use></svg> Orders <span class="nav-count" id="navPendingOrders" hidden></span></a>
+        </div>
+        <div class="admin-nav-group">
+          <span class="admin-nav-label">Catalog</span>
+          <a href="/admin-panel/products/" data-nav="products"><svg class="icon"><use href="#i-tag"></use></svg> Products</a>
+          <a href="/admin-panel/categories/" data-nav="categories"><svg class="icon"><use href="#i-layers"></use></svg> Categories</a>
+          <a href="/admin-panel/brands/" data-nav="brands"><svg class="icon"><use href="#i-shield"></use></svg> Brands</a>
+          <a href="/admin-panel/inventory/" data-nav="inventory"><svg class="icon"><use href="#i-chart"></use></svg> Inventory</a>
+        </div>
+        <div class="admin-nav-group">
+          <span class="admin-nav-label">People</span>
+          <a href="/admin-panel/users/" data-nav="users"><svg class="icon"><use href="#i-users"></use></svg> Customers</a>
+          <a href="/admin-panel/reviews/" data-nav="reviews"><svg class="icon"><use href="#i-star"></use></svg> Reviews</a>
+          <a href="/admin-panel/messages/" data-nav="messages"><svg class="icon"><use href="#i-mail"></use></svg> Messages</a>
+        </div>
+        <div class="admin-nav-group">
+          <span class="admin-nav-label">Storefront</span>
+          <a href="/admin-panel/content/" data-nav="content"><svg class="icon"><use href="#i-image"></use></svg> Content</a>
+          <a href="/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"></use></svg> View store</a>
+        </div>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <div class="admin-user-mini">
+          <span class="avatar" id="adminAvatar">A</span>
+          <div>
+            <strong id="adminUserName">Administrator</strong>
+            <small id="adminUserEmail">admin@voltedge.com</small>
+          </div>
+        </div>
+        <button type="button" class="admin-logout" data-logout><svg class="icon"><use href="#i-logout"></use></svg> Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" class="icon-btn admin-menu-btn" id="adminMenuBtn" aria-label="Toggle navigation">
+            <svg class="icon"><use href="#i-menu"></use></svg>
+          </button>
+          <div>
+            <span class="admin-breadcrumb">VoltEdge / {{ page_title|default:"Dashboard" }}</span>
+            <h1 class="admin-page-title">{{ page_title|default:"Dashboard" }}</h1>
+          </div>
+        </div>
+        <div class="admin-topbar-right">
+          <a class="admin-top-link" href="/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"></use></svg><span>Store</span></a>
+          <div class="admin-top-user">
+            <span class="avatar" id="adminTopAvatar">A</span>
+            <div><strong id="adminTopName">Admin</strong><small id="adminTopRole">Superuser</small></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content" id="adminContent">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <div class="admin-overlay" id="adminOverlay" hidden></div>
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+  <script src="{% static 'js/api.js' %}" defer></script>
+  <script src="{% static 'js/admin.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

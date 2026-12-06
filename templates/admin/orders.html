@@ -1,0 +1,24 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Order desk</h2><p>Verify payments, move orders through fulfilment and keep customers informed.</p></div>
+  <div class="admin-actions"><a class="btn btn-outline btn-sm" href="/admin-panel/inventory/"><svg class="icon"><use href="#i-chart"></use></svg> Inventory</a></div>
+</div>
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="orderSearch" placeholder="Order number, customer, email or phone…" autocomplete="off"></div>
+  <select class="select" id="filterOrderStatus" aria-label="Filter by order status">
+    <option value="">Any status</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option>
+    <option value="processing">Processing</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>
+  </select>
+  <select class="select" id="filterPaymentStatus" aria-label="Filter by payment status">
+    <option value="">Any payment</option><option value="pending">Pending</option><option value="paid">Paid</option>
+    <option value="failed">Failed</option><option value="refunded">Refunded</option><option value="cancelled">Cancelled</option>
+  </select>
+  <input type="date" id="filterOrderDate" class="select" aria-label="Filter by date" style="min-width:140px">
+  <button type="button" class="btn btn-outline btn-sm" id="resetOrderFilters">Reset</button>
+  <div class="spacer"></div><span class="small muted" id="orderCount">Loading…</span>
+</div>
+<section class="panel"><div class="panel-body tight" id="ordersTable"><div class="loading-row"><span class="spinner"></span> Loading orders…</div></div><div id="ordersPagination"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-orders.js' %}" defer></script>{% endblock %}

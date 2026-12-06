@@ -1,0 +1,17 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Customer messages</h2><p>Support enquiries and newsletter signups from the storefront.</p></div>
+</div>
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="messageSearch" placeholder="Search name, email or subject…" autocomplete="off"></div>
+  <select class="select" id="filterMessageStatus" aria-label="Filter message status">
+    <option value="">All messages</option><option value="new">New</option><option value="read">Read</option><option value="replied">Replied</option>
+  </select>
+  <button type="button" class="btn btn-outline btn-sm" id="resetMessages">Reset</button>
+  <div class="spacer"></div><span class="small muted" id="messageCount">Loading…</span>
+</div>
+<section class="panel"><div class="panel-body tight" id="messagesTable"><div class="loading-row"><span class="spinner"></span> Loading messages…</div></div><div id="messagesPagination"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-messages.js' %}" defer></script>{% endblock %}

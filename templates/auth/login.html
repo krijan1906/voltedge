@@ -1,0 +1,46 @@
+{% extends "auth/base_auth.html" %}
+{% block auth_page %}login{% endblock %}
+{% block visual_eyebrow %}Welcome back{% endblock %}
+{% block visual_title %}Your next upgrade is one sign-in away.{% endblock %}
+{% block visual_text %}Track orders, save your wishlist and check out faster with your VoltEdge account.{% endblock %}
+
+{% block auth_content %}
+<div class="auth-head">
+  <span class="auth-kicker"><svg class="icon"><use href="#i-lock"></use></svg> Customer sign in</span>
+  <h1>Sign in to VoltEdge</h1>
+  <p>Enter the email address linked to your account. Staff members can sign in here too.</p>
+</div>
+
+<form id="loginForm" class="auth-form" data-next="{{ next|default:'' }}" novalidate>
+  <div class="form-alert" hidden></div>
+
+  <div class="field">
+    <label for="loginEmail">Email address</label>
+    <div class="input-icon">
+      <svg class="icon"><use href="#i-mail"></use></svg>
+      <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@example.com" required autofocus>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="loginPassword">Password <a href="/contact/">Forgot password?</a></label>
+    <div class="input-icon has-action">
+      <svg class="icon"><use href="#i-lock"></use></svg>
+      <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
+      <button type="button" class="pw-toggle" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+    </div>
+  </div>
+
+  <div class="form-row-between">
+    <label class="checkline"><input type="checkbox" name="remember" id="remember"> Keep me signed in on this device</label>
+  </div>
+
+  <button type="submit" class="btn btn-primary btn-lg btn-block">Sign in
+    <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+
+  <div class="divider">New to VoltEdge?</div>
+  <a class="btn btn-ghost btn-block" href="/register/">Create a free account</a>
+</form>
+
+<p class="auth-switch" style="margin-top:22px">By signing in you agree to our <a href="/about/">terms</a> and <a href="/about/">privacy policy</a>.</p>
+{% endblock %}

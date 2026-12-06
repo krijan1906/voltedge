@@ -1,0 +1,100 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div id="productFormRoot" data-product-id="{{ product_id|default:'' }}">
+  <div class="admin-page-head">
+    <div>
+      <a class="small muted" href="/admin-panel/products/" style="font-weight:600">← Back to products</a>
+      <h2 id="formHeading" style="margin-top:6px">{{ page_title }}</h2>
+      <p id="formSubheading">Fill in the product details, pricing and inventory. Changes publish instantly.</p>
+    </div>
+    <div class="admin-actions">
+      <a class="btn btn-outline btn-sm" href="/products/" target="_blank" rel="noopener" id="viewProductLink" hidden><svg class="icon"><use href="#i-external"></use></svg> View in store</a>
+      <button type="submit" form="productForm" class="btn btn-primary"><svg class="icon"><use href="#i-check"></use></svg> Save product</button>
+    </div>
+  </div>
+
+  <form id="productForm" novalidate>
+    <div class="form-alert" hidden></div>
+    <div class="detail-grid">
+      <div>
+        <section class="panel">
+          <div class="panel-head"><h3>Product details</h3></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="field span-2"><label for="pName">Product name</label><input type="text" id="pName" name="name" required maxlength="200" placeholder="e.g. Razer Blade 16 Gaming Laptop"></div>
+              <div class="field"><label for="pSku">SKU</label><input type="text" id="pSku" name="sku" required maxlength="60" placeholder="VE-LAP-001"></div>
+              <div class="field"><label for="pCategory">Category</label><select class="select" id="pCategory" name="category" required><option value="">Select category…</option></select></div>
+              <div class="field"><label for="pBrand">Brand</label><select class="select" id="pBrand" name="brand"><option value="">No brand</option></select></div>
+              <div class="field"><label for="pColor">Colour</label><input type="text" id="pColor" name="color" maxlength="60" placeholder="Black"></div>
+              <div class="field span-2"><label for="pShort">Short description</label><input type="text" id="pShort" name="short_description" maxlength="320" placeholder="One-sentence summary shown on product cards"></div>
+              <div class="field span-2"><label for="pDescription">Full description</label><textarea class="textarea" id="pDescription" name="description" rows="8" placeholder="Describe the product, who it is for and what makes it worth buying. Separate paragraphs with a blank line."></textarea></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><div><h3>Specifications</h3><p>Key/value pairs shown in the specifications tab</p></div>
+            <button type="button" class="btn btn-outline btn-sm" id="addSpec"><svg class="icon"><use href="#i-plus"></use></svg> Add row</button></div>
+          <div class="panel-body"><div id="specRows"></div>
+            <p class="small muted" id="specEmpty">No specifications yet. Add rows such as “CPU · Ryzen 9” or “Warranty · 24 months”.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="galleryPanel" hidden>
+          <div class="panel-head"><div><h3>Gallery images</h3><p>Additional angles shown below the main product photo</p></div></div>
+          <div class="panel-body">
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <label class="btn btn-outline btn-sm" for="galleryInput" style="margin-top:12px"><svg class="icon"><use href="#i-upload"></use></svg> Upload gallery image</label>
+            <input type="file" id="galleryInput" accept="image/png,image/jpeg,image/webp" hidden>
+            <label class="checkline" style="margin-top:9px"><input type="checkbox" id="galleryPrimary"> Mark as primary image</label>
+            <label class="checkline" style="margin-top:5px"><input type="checkbox" id="galleryCover"> Also use as the product cover photo</label>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel">
+          <div class="panel-head"><h3>Pricing</h3></div>
+          <div class="panel-body">
+            <div class="field"><label for="pPrice">Regular price ({{ currency_symbol }})</label><input type="number" id="pPrice" name="price" min="0" step="0.01" required placeholder="0.00"></div>
+            <div class="field"><label for="pDiscount">Sale price ({{ currency_symbol }})</label><input type="number" id="pDiscount" name="discount_price" min="0" step="0.01" placeholder="Leave empty for no sale">
+              <span class="hint">Must be lower than the regular price.</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Inventory</h3></div>
+          <div class="panel-body">
+            <div class="field"><label for="pStock">Stock quantity</label><input type="number" id="pStock" name="stock" min="0" step="1" required value="0">
+              <span class="hint" id="stockNote">Stock changes are recorded in inventory history.</span></div>
+            <div class="field"><label for="pThreshold">Low stock threshold</label><input type="number" id="pThreshold" name="low_stock_threshold" min="0" step="1" value="5"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Cover photo</h3></div>
+          <div class="panel-body">
+            <div id="coverPreview" class="a-thumb" style="width:100%;height:170px;border-radius:11px;margin-bottom:10px;display:grid;place-items:center;color:var(--a-muted-2);font-size:11px">No image</div>
+            <label class="btn btn-outline btn-sm" for="pImage" style="width:100%"><svg class="icon"><use href="#i-upload"></use></svg> Choose cover image</label>
+            <input type="file" id="pImage" name="image" accept="image/png,image/jpeg,image/webp" hidden>
+            <p class="hint" style="margin-top:7px">JPG, PNG or WebP · max 5 MB. Square images look best.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Publishing</h3></div>
+          <div class="panel-body">
+            <div class="field"><label for="pWarranty">Warranty</label><input type="text" id="pWarranty" name="warranty" maxlength="120" placeholder="24-month authorised warranty"></div>
+            <label class="checkline" style="margin-bottom:9px"><input type="checkbox" id="pActive" checked> Visible in the storefront</label>
+            <label class="checkline"><input type="checkbox" id="pFeatured"> Feature on the homepage</label>
+          </div>
+        </section>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px"><svg class="icon"><use href="#i-check"></use></svg> Save product</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-product-form.js' %}" defer></script>{% endblock %}

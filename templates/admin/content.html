@@ -1,0 +1,19 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Storefront content</h2><p>Control hero banners, promotional cards and the announcement bar without a deploy.</p></div>
+  <div class="admin-actions"><a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"></use></svg> Preview store</a></div>
+</div>
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><div><h3>Homepage banners</h3><p>Hero slides and promo cards</p></div><button type="button" class="btn btn-primary btn-sm" id="addBanner"><svg class="icon"><use href="#i-plus"></use></svg> New banner</button></div>
+    <div class="panel-body tight" id="bannersTable"><div class="loading-row"><span class="spinner"></span> Loading banners…</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Announcement bar</h3><p>Rotating messages above the header</p></div><button type="button" class="btn btn-primary btn-sm" id="addAnnouncement"><svg class="icon"><use href="#i-plus"></use></svg> New message</button></div>
+    <div class="panel-body tight" id="announcementsTable"><div class="loading-row"><span class="spinner"></span> Loading announcements…</div></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-content.js' %}" defer></script>{% endblock %}

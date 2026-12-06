@@ -1,0 +1,192 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="VoltEdge — premium electronics, components and accessories. Flagship tech, authorised warranty, fast delivery.">
+  <title>{{ page_title|default:"VoltEdge Electronics" }} · {{ site_name }}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/client.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body data-page="{{ active|default:'' }}" data-auth="{{ request.user.is_authenticated|yesno:'1,0' }}" data-currency="{{ currency_symbol }}">
+  {% include "partials/icons.html" %}
+
+  <div class="announcement-bar" id="announcementBar" hidden>
+    <div class="container announcement-inner">
+      <span class="announcement-copy" id="announcementCopy"></span>
+      <button type="button" class="announcement-close" id="announcementClose" aria-label="Dismiss announcement">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-main container">
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+
+      <a class="brand" href="/" aria-label="{{ site_name }} home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">Volt<span>Edge</span></span>
+      </a>
+
+      <form class="header-search" action="/products/" method="get" role="search">
+        <svg class="icon search-icon"><use href="#i-search"></use></svg>
+        <input type="search" name="search" id="headerSearch" placeholder="Search phones, laptops, GPUs…" autocomplete="off" aria-label="Search products">
+        <button type="submit" class="search-submit">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <a class="header-action" href="/dashboard/?tab=wishlist" aria-label="Wishlist">
+          <svg class="icon"><use href="#i-heart"></use></svg>
+          <span class="header-action-label">Wishlist</span>
+        </a>
+        <a class="header-action cart-action" href="/cart/" aria-label="Shopping cart">
+          <span class="cart-icon-wrap">
+            <svg class="icon"><use href="#i-cart"></use></svg>
+            <span class="cart-badge" id="cartBadge" hidden>0</span>
+          </span>
+          <span class="header-action-label">Cart</span>
+        </a>
+        <div class="account-wrap" id="accountWrap">
+          <a class="header-action account-trigger" href="/login/" id="accountTrigger" aria-haspopup="true" aria-expanded="false">
+            <svg class="icon"><use href="#i-user"></use></svg>
+            <span class="header-action-label" id="accountLabel">Sign in</span>
+          </a>
+          <div class="account-menu" id="accountMenu" hidden>
+            <div class="account-menu-head" id="accountMenuHead"></div>
+            <a href="/dashboard/">My dashboard</a>
+            <a href="/dashboard/?tab=orders">My orders</a>
+            <a href="/dashboard/?tab=wishlist">Wishlist</a>
+            <a href="/dashboard/?tab=addresses">Addresses</a>
+            <a href="/admin-panel/" id="adminLink" hidden>Admin console</a>
+            <button type="button" class="logout-link" data-logout>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-nav-wrap">
+      <div class="container header-nav-inner">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/" data-nav="home">Home</a>
+          <a href="/products/" data-nav="products">Shop all</a>
+          <div class="nav-dropdown">
+            <button type="button" class="nav-dropdown-toggle" aria-expanded="false">
+              Categories <svg class="icon"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <div class="nav-dropdown-menu" id="categoryNavMenu">
+              <div class="nav-dropdown-loading">Loading categories…</div>
+            </div>
+          </div>
+          <a href="/brands/" data-nav="brands">Brands</a>
+          <a href="/about/" data-nav="about">About</a>
+          <a href="/contact/" data-nav="contact">Contact</a>
+        </nav>
+        <div class="header-perks">
+          <span><svg class="icon"><use href="#i-truck"></use></svg> Free shipping over {{ currency_symbol }}{{ free_shipping_threshold }}</span>
+          <span><svg class="icon"><use href="#i-shield"></use></svg> 24-month warranty</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-text">Volt<span>Edge</span></span>
+      <button type="button" class="icon-btn" id="mobileCloseBtn" aria-label="Close menu">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <form class="drawer-search" action="/products/" method="get">
+      <svg class="icon"><use href="#i-search"></use></svg>
+      <input type="search" name="search" placeholder="Search the store…" aria-label="Search products">
+    </form>
+    <nav class="drawer-nav" aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/products/">Shop all</a>
+      <a href="/categories/">Categories</a>
+      <a href="/brands/">Brands</a>
+      <a href="/about/">About us</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="drawer-account" id="drawerAccount">
+      <a class="btn btn-primary btn-block" href="/login/">Sign in</a>
+      <a class="btn btn-ghost btn-block" href="/register/">Create account</a>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/></svg></span>
+          <span class="brand-text">Volt<span>Edge</span></span>
+        </a>
+        <p>Premium electronics, honest pricing and expert support. Power up your world with gear that lasts.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"></use></svg></a>
+          <a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"></use></svg></a>
+          <a href="#" aria-label="X"><svg class="icon"><use href="#i-twitter"></use></svg></a>
+          <a href="#" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="/products/">All products</a>
+        <a href="/products/?featured=1">Featured tech</a>
+        <a href="/products/?discounted=1">Deals</a>
+        <a href="/categories/">Categories</a>
+        <a href="/brands/">Brands</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="/dashboard/?tab=orders">Track your order</a>
+        <a href="/dashboard/?tab=addresses">Delivery &amp; returns</a>
+        <a href="/about/">Warranty policy</a>
+        <a href="/contact/">Contact support</a>
+        <a href="/dashboard/?tab=security">Account security</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Stay in the loop</h4>
+        <p>Product drops, price cuts and setup guides — no spam.</p>
+        <form class="footer-subscribe" id="newsletterForm">
+          <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+        <div class="footer-contact-lines">
+          <a href="mailto:{{ support_email }}"><svg class="icon"><use href="#i-mail"></use></svg> {{ support_email }}</a>
+          <span><svg class="icon"><use href="#i-phone"></use></svg> Mon–Sat, 9am–7pm</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ current_year }} {{ site_name }} Electronics. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="/about/">Privacy</a>
+        <a href="/about/">Terms</a>
+        <span class="payment-pill">Visa</span>
+        <span class="payment-pill">Mastercard</span>
+        <span class="payment-pill">Cash on delivery</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+
+  <script src="{% static 'js/api.js' %}" defer></script>
+  <script src="{% static 'js/client.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="stat-grid" id="statGrid">
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+  <div class="stat-card"><div class="skeleton" style="height:34px;width:34px"></div><div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+</div>
+<div class="grid-2">
+  <div>
+    <section class="panel"><div class="panel-head"><div><h3>Revenue · last 7 days</h3><p>Non-cancelled orders, by day</p></div><span class="badge badge-info" id="chartTotal">—</span></div>
+      <div class="chart-wrap" id="salesChart"><div class="loading-row"><span class="spinner"></span> Loading chart…</div></div>
+      <div class="panel-body" style="padding-top:0"><div class="legend"><span><i style="background:#2f63ff"></i> Daily revenue ({{ currency_symbol }})</span><span><i style="background:#06b6d4"></i> Orders</span></div></div>
+    </section>
+    <section class="panel"><div class="panel-head"><div><h3>Recent orders</h3><p>Latest activity across the store</p></div><a href="/admin-panel/orders/">View all →</a></div>
+      <div class="panel-body tight" id="recentOrders"><div class="loading-row"><span class="spinner"></span> Loading orders…</div></div>
+    </section>
+  </div>
+  <div>
+    <section class="panel"><div class="panel-head"><h3>Order status</h3></div><div class="panel-body" id="orderStatus"><div class="loading-row"><span class="spinner"></span></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>Stock alerts</h3><p>Low and out-of-stock products</p></div><a href="/admin-panel/inventory/">Manage →</a></div>
+      <div class="panel-body tight" id="stockAlerts"></div>
+    </section>
+    <section class="panel"><div class="panel-head"><h3>Top sellers</h3></div><div class="panel-body tight" id="topProducts"></div></section>
+  </div>
+</div>
+<div class="grid-2 equal">
+  <section class="panel"><div class="panel-head"><div><h3>Newest customers</h3><p>Accounts created recently</p></div><a href="/admin-panel/users/">All customers →</a></div><div class="panel-body tight" id="recentUsers"></div></section>
+  <section class="panel"><div class="panel-head"><h3>Quick actions</h3></div><div class="panel-body">
+    <div class="admin-actions" style="flex-direction:column;align-items:stretch;gap:8px">
+      <a class="btn btn-primary" href="/admin-panel/products/new/"><svg class="icon"><use href="#i-plus"></use></svg> Add a product</a>
+      <a class="btn btn-outline" href="/admin-panel/orders/?status=pending"><svg class="icon"><use href="#i-box"></use></svg> Review pending orders</a>
+      <a class="btn btn-outline" href="/admin-panel/inventory/"><svg class="icon"><use href="#i-chart"></use></svg> Adjust stock</a>
+      <a class="btn btn-outline" href="/admin-panel/content/"><svg class="icon"><use href="#i-image"></use></svg> Update storefront content</a>
+    </div>
+    <div class="info-block" style="margin-top:16px"><strong>Store health</strong><span id="storeHealth">Loading…</span></div>
+  </div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-dashboard.js' %}" defer></script>{% endblock %}

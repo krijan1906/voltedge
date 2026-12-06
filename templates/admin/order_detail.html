@@ -1,0 +1,8 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div id="orderDetailRoot" data-order-id="{{ order_id }}">
+  <div class="loading-row"><span class="spinner"></span> Loading order…</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-order-detail.js' %}" defer></script>{% endblock %}

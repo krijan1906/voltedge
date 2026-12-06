@@ -1,0 +1,19 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Customers</h2><p>Manage customer accounts, access and block status.</p></div>
+  <div class="admin-actions"><a class="btn btn-outline btn-sm" href="/admin-panel/messages/"><svg class="icon"><use href="#i-mail"></use></svg> Messages</a></div>
+</div>
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="userSearch" placeholder="Search name, email or phone…" autocomplete="off"></div>
+  <select class="select" id="filterUserState" aria-label="Filter accounts">
+    <option value="">All accounts</option><option value="active">Active</option><option value="inactive">Inactive</option>
+    <option value="blocked">Blocked</option><option value="staff">Staff accounts</option>
+  </select>
+  <button type="button" class="btn btn-outline btn-sm" id="resetUserFilters">Reset</button>
+  <div class="spacer"></div><span class="small muted" id="userCount">Loading…</span>
+</div>
+<section class="panel"><div class="panel-body tight" id="usersTable"><div class="loading-row"><span class="spinner"></span> Loading customers…</div></div><div id="usersPagination"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-users.js' %}" defer></script>{% endblock %}

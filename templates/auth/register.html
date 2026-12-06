@@ -1,0 +1,75 @@
+{% extends "auth/base_auth.html" %}
+{% block auth_page %}register{% endblock %}
+{% block visual_eyebrow %}Join VoltEdge{% endblock %}
+{% block visual_title %}Build a setup you actually love.{% endblock %}
+{% block visual_text %}Create an account to unlock wishlists, faster checkout, order tracking and member-only drops.{% endblock %}
+
+{% block auth_content %}
+<div class="auth-head">
+  <span class="auth-kicker"><svg class="icon"><use href="#i-users"></use></svg> Create account</span>
+  <h1>Get started with VoltEdge</h1>
+  <p>We'll email you a four-digit code to verify your address before your account goes live.</p>
+</div>
+
+<form id="registerForm" class="auth-form" novalidate>
+  <div class="form-alert" hidden></div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="firstName">First name</label>
+      <input type="text" id="firstName" name="first_name" autocomplete="given-name" placeholder="Krijan" required>
+    </div>
+    <div class="field">
+      <label for="lastName">Last name</label>
+      <input type="text" id="lastName" name="last_name" autocomplete="family-name" placeholder="Maharjan" required>
+    </div>
+    <div class="field span-2">
+      <label for="regEmail">Email address</label>
+      <div class="input-icon">
+        <svg class="icon"><use href="#i-mail"></use></svg>
+        <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <span class="hint">We'll send your verification code here. Use an address you can access now.</span>
+    </div>
+    <div class="field span-2">
+      <label for="regPhone">Phone number</label>
+      <div class="input-icon">
+        <svg class="icon"><use href="#i-phone"></use></svg>
+        <input type="tel" id="regPhone" name="phone" autocomplete="tel" placeholder="+977 98XXXXXXXX" required>
+      </div>
+    </div>
+    <div class="field span-2">
+      <label for="regPassword">Password</label>
+      <div class="input-icon has-action">
+        <svg class="icon"><use href="#i-lock"></use></svg>
+        <input type="password" id="regPassword" name="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+        <button type="button" class="pw-toggle" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+      </div>
+      <div class="pw-meter" id="pwMeter" data-score="0"><span></span><span></span><span></span><span></span></div>
+      <span class="pw-meter-label" id="pwStrength">Use 8+ characters with a mix of letters, numbers and symbols.</span>
+      <div class="pw-rules">
+        <span data-rule="length"><svg class="icon"><use href="#i-check"></use></svg> 8+ characters</span>
+        <span data-rule="upper"><svg class="icon"><use href="#i-check"></use></svg> Uppercase</span>
+        <span data-rule="number"><svg class="icon"><use href="#i-check"></use></svg> Number</span>
+        <span data-rule="symbol"><svg class="icon"><use href="#i-check"></use></svg> Symbol</span>
+      </div>
+    </div>
+    <div class="field span-2">
+      <label for="confirmPassword">Confirm password</label>
+      <div class="input-icon has-action">
+        <svg class="icon"><use href="#i-lock"></use></svg>
+        <input type="password" id="confirmPassword" name="confirm_password" autocomplete="new-password" placeholder="Repeat your password" required>
+        <button type="button" class="pw-toggle" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <label class="checkline" style="margin:4px 0 20px"><input type="checkbox" id="terms">
+    I agree to the <a href="/about/">terms of service</a> and <a href="/about/">privacy policy</a>.</label>
+
+  <button type="submit" class="btn btn-primary btn-lg btn-block">Create my account
+    <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+</form>
+
+<p class="auth-switch" style="margin-top:20px">Already have an account? <a href="/login/">Sign in</a></p>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <div class="pdp-wrap" id="pdpRoot" data-slug="{{ product_slug|escape }}">
+    <nav class="breadcrumb" id="pdpBreadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg>
+      <a href="/products/">Shop</a><svg class="icon"><use href="#i-chevron-right"></use></svg>
+      <span>Product</span>
+    </nav>
+
+    <div class="pdp-grid">
+      <div class="pdp-gallery">
+        <div class="pdp-main-image" id="pdpMainImage"><div class="skeleton" style="height:100%;border-radius:20px"></div></div>
+        <div class="pdp-thumbs" id="pdpThumbs"></div>
+      </div>
+
+      <div class="pdp-info" id="pdpInfo">
+        <div class="skeleton" style="height:16px;width:30%;margin-bottom:16px"></div>
+        <div class="skeleton" style="height:40px;width:88%;margin-bottom:14px"></div>
+        <div class="skeleton" style="height:20px;width:55%;margin-bottom:24px"></div>
+        <div class="skeleton" style="height:64px;width:100%;margin-bottom:20px"></div>
+        <div class="skeleton" style="height:16px;width:35%;margin-bottom:12px"></div>
+        <div class="skeleton" style="height:48px;width:100%"></div>
+      </div>
+    </div>
+
+    <div class="pdp-tabs" id="pdpTabs" hidden>
+      <div class="tab-nav" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="description" role="tab">Description</button>
+        <button type="button" class="tab-btn" data-tab="specs" role="tab">Specifications</button>
+        <button type="button" class="tab-btn" data-tab="reviews" role="tab">Reviews</button>
+        <button type="button" class="tab-btn" data-tab="shipping" role="tab">Shipping &amp; warranty</button>
+      </div>
+      <div class="tab-panel is-active" data-panel="description" id="pdpDescription"></div>
+      <div class="tab-panel" data-panel="specs" id="pdpSpecs"></div>
+      <div class="tab-panel" data-panel="reviews" id="pdpReviews"></div>
+      <div class="tab-panel" data-panel="shipping">
+        <div class="prose">
+          <p><strong>Delivery:</strong> Orders are dispatched within one business day. Standard shipping is {{ currency_symbol }}{{ standard_shipping_fee }}, and free on orders over {{ currency_symbol }}{{ free_shipping_threshold }}. Tracking is added when your parcel leaves our warehouse.</p>
+          <p><strong>Warranty:</strong> Every VoltEdge product includes the manufacturer's authorised warranty. Keep your order confirmation as proof of purchase.</p>
+          <p><strong>Returns:</strong> Changed your mind? Contact support within 14 days of delivery for a return or exchange, provided the item is in original condition.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="related-section" id="relatedSection" hidden>
+      <div class="section-head">
+        <div><span class="eyebrow">Complete the setup</span><h2>You may also like</h2></div>
+        <a class="link-arrow" href="/products/">Shop all <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/product-detail.js' %}" defer></script>{% endblock %}

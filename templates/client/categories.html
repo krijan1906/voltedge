@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>Categories</span></nav>
+    <div class="page-hero-row">
+      <div><h1>Shop by category</h1><p>From flagship laptops to the cables that tie it all together.</p></div>
+      <a class="btn btn-outline btn-sm" href="/products/">Shop all products</a>
+    </div>
+  </div>
+</section>
+<div class="container page-space">
+  <div class="category-page-grid" id="categoryPageGrid">
+    <div class="skeleton" style="height:240px"></div><div class="skeleton" style="height:240px"></div>
+    <div class="skeleton" style="height:240px"></div><div class="skeleton" style="height:240px"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/categories.js' %}" defer></script>{% endblock %}

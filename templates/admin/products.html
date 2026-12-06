@@ -1,0 +1,37 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div>
+    <h2>Product catalog</h2>
+    <p>Create, price, photograph and publish every product in your store.</p>
+  </div>
+  <div class="admin-actions">
+    <a class="btn btn-outline btn-sm" href="/products/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"></use></svg> Storefront</a>
+    <a class="btn btn-primary" href="/admin-panel/products/new/"><svg class="icon"><use href="#i-plus"></use></svg> Add product</a>
+  </div>
+</div>
+
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg>
+    <input type="search" id="productSearch" placeholder="Search name, SKU or brand…" autocomplete="off"></div>
+  <select class="select" id="filterCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select class="select" id="filterBrand" aria-label="Filter by brand"><option value="">All brands</option></select>
+  <select class="select" id="filterStatus" aria-label="Filter by status">
+    <option value="">Any status</option><option value="1">Active</option><option value="0">Inactive</option>
+  </select>
+  <select class="select" id="filterStock" aria-label="Filter by stock">
+    <option value="">Any stock</option><option value="low">Low stock</option><option value="out">Out of stock</option>
+  </select>
+  <button type="button" class="btn btn-outline btn-sm" id="clearProductFilters">Reset</button>
+  <div class="spacer"></div>
+  <span class="small muted" id="productCount">Loading…</span>
+</div>
+
+<section class="panel">
+  <div class="panel-body tight" id="productsTable">
+    <div class="loading-row"><span class="spinner"></span> Loading products…</div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-products.js' %}" defer></script>{% endblock %}

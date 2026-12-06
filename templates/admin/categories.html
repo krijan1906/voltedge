@@ -1,0 +1,14 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Categories</h2><p>Organise the catalog so customers can find products quickly.</p></div>
+  <div class="admin-actions"><button type="button" class="btn btn-primary" id="addCategory"><svg class="icon"><use href="#i-plus"></use></svg> New category</button></div>
+</div>
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="categorySearch" placeholder="Search categories…" autocomplete="off"></div>
+  <div class="spacer"></div><span class="small muted" id="categoryCount">Loading…</span>
+</div>
+<section class="panel"><div class="panel-body tight" id="categoriesTable"><div class="loading-row"><span class="spinner"></span> Loading categories…</div></div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-categories.js' %}" defer></script>{% endblock %}

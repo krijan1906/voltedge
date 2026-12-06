@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <div class="page-space">
+    <div class="page-title-row">
+      <div>
+        <nav class="breadcrumb"><a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>Cart</span></nav>
+        <h1>Your shopping cart</h1>
+        <p>Review your gear before checkout. Stock is reserved when you place the order.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="/products/"><svg class="icon"><use href="#i-chevron-left"></use></svg> Continue shopping</a>
+    </div>
+
+    <div id="cartRoot">
+      <div class="cart-layout">
+        <div class="cart-panel">
+          <div class="cart-panel-head"><span>Items</span><span>Price</span></div>
+          <div id="cartItems">
+            <div class="loading-row"><span class="spinner"></span> Loading your cart…</div>
+          </div>
+        </div>
+        <aside class="cart-summary" id="cartSummary"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/cart.js' %}" defer></script>{% endblock %}

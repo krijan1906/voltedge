@@ -1,0 +1,45 @@
+{% extends "auth/base_auth.html" %}
+{% block auth_page %}verify{% endblock %}
+{% block visual_eyebrow %}One last step{% endblock %}
+{% block visual_title %}Verify your email and unlock your account.{% endblock %}
+{% block visual_text %}For your security, every new VoltEdge account is confirmed with a short-lived email code.{% endblock %}
+
+{% block auth_content %}
+{% firstof request.GET.email pending_email "" as otp_email %}
+<div class="otp-head">
+  <div class="otp-mail-icon"><svg class="icon"><use href="#i-mail"></use></svg></div>
+  <h1>Check your inbox</h1>
+  <p>We sent a {{ otp_length|default:"4" }}-digit verification code to<br>
+    <strong id="otpEmailDisplay">{{ otp_email|default:"your email address" }}</strong></p>
+</div>
+
+<form id="otpForm" class="auth-form" data-cooldown="60" novalidate>
+  <div class="form-alert" hidden></div>
+
+  <div class="otp-boxes" role="group" aria-label="Verification code">
+    <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1" required>
+    <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required>
+    <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required>
+    <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required>
+  </div>
+
+  <p class="otp-timer">Code expires in <strong id="otpExpiry">5:00</strong> · Resend available in <strong id="resendTimer">60s</strong></p>
+
+  <button type="submit" class="btn btn-primary btn-lg btn-block">Verify and continue
+    <svg class="icon"><use href="#i-check-circle"></use></svg></button>
+
+  <p class="otp-resend">Didn't get the email?
+    <button type="button" id="resendOtp">Resend code</button>
+  </p>
+
+  <details class="otp-email">
+    <summary>Wrong email address? Update it</summary>
+    <div class="field" style="margin-top:10px;margin-bottom:0">
+      <label for="otpEmail">Verification email</label>
+      <input type="email" id="otpEmail" name="email" value="{{ otp_email }}" placeholder="you@example.com" autocomplete="email">
+    </div>
+  </details>
+
+  <p class="otp-help">Code not arriving? Check spam, or <a href="/contact/">contact support</a>.</p>
+</form>
+{% endblock %}

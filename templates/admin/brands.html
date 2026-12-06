@@ -1,0 +1,14 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Brands</h2><p>Manage the manufacturers and partners represented in your catalog.</p></div>
+  <div class="admin-actions"><button type="button" class="btn btn-primary" id="addBrand"><svg class="icon"><use href="#i-plus"></use></svg> New brand</button></div>
+</div>
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="brandSearch" placeholder="Search brands…" autocomplete="off"></div>
+  <div class="spacer"></div><span class="small muted" id="brandCount">Loading…</span>
+</div>
+<section class="panel"><div class="panel-body tight" id="brandsTable"><div class="loading-row"><span class="spinner"></span> Loading brands…</div></div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-brands.js' %}" defer></script>{% endblock %}

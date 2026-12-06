@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <div class="success-wrap" id="orderSuccessRoot" data-number="{{ order_number|escape }}">
+    <div class="success-card">
+      <div class="loading-row"><span class="spinner"></span> Loading your order…</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/order-success.js' %}" defer></script>{% endblock %}

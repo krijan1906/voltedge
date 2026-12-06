@@ -1,0 +1,13 @@
+Hi {{ first_name }},
+
+Welcome to {{ site_name }}. Use this four-digit code to verify your email:
+
+    {{ code }}
+
+This code expires in {{ expiry_minutes }} minutes. Never share it with anyone.
+If you did not create an account, ignore this email.
+
+Need help? {{ support_email }}
+{{ site_url }}
+
+— {{ site_name }} Electronics

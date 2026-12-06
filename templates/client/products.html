@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>Shop</span>
+    </nav>
+    <div class="page-hero-row">
+      <div>
+        <h1 id="catalogTitle">All products</h1>
+        <p id="catalogSubtitle">Every device, component and accessory in the VoltEdge catalog.</p>
+      </div>
+      <div class="catalog-count" id="heroCount">Loading catalog…</div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="catalog-layout">
+    <aside class="filter-card" id="filterCard" aria-label="Product filters">
+      <div class="filter-head">
+        <h3><svg class="icon"><use href="#i-filter"></use></svg> Filters</h3>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="button" class="filter-clear" id="clearFilters">Clear all</button>
+          <button type="button" class="icon-btn mobile-filter-btn" id="closeFilters" aria-label="Close filters" style="display:none"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+      </div>
+
+      <form id="filterForm">
+        <div class="filter-group">
+          <h4>Search</h4>
+          <div class="input-icon">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input type="search" name="search" id="filterSearch" placeholder="Search products…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="filter-list" id="categoryFilters"><div class="skeleton" style="height:22px"></div></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Brand</h4>
+          <div class="filter-list" id="brandFilters"><div class="skeleton" style="height:22px"></div></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Price range</h4>
+          <div class="price-range">
+            <input type="number" name="min_price" id="minPrice" placeholder="Min" min="0" step="1" aria-label="Minimum price">
+            <input type="number" name="max_price" id="maxPrice" placeholder="Max" min="0" step="1" aria-label="Maximum price">
+          </div>
+          <button type="submit" class="btn btn-outline btn-sm btn-block" style="margin-top:9px">Apply price</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>Availability</h4>
+          <div class="filter-list" id="availabilityFilters">
+            <label class="filter-option"><input type="radio" name="availability" value=""> All items</label>
+            <label class="filter-option"><input type="radio" name="availability" value="in_stock"> In stock</label>
+            <label class="filter-option"><input type="radio" name="availability" value="low_stock"> Low stock</label>
+            <label class="filter-option"><input type="radio" name="availability" value="out_of_stock"> Out of stock</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Collections</h4>
+          <div class="filter-list">
+            <label class="filter-option"><input type="checkbox" name="featured" value="1"> Featured tech</label>
+            <label class="filter-option"><input type="checkbox" name="discounted" value="1"> On sale</label>
+          </div>
+        </div>
+      </form>
+    </aside>
+
+    <div class="catalog-main">
+      <div class="catalog-toolbar">
+        <div class="catalog-count" id="resultCount">Loading…</div>
+        <div class="catalog-tools">
+          <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="openFilters"><svg class="icon"><use href="#i-filter"></use></svg> Filters</button>
+          <select class="select" id="sortSelect" aria-label="Sort products">
+            <option value="newest">Newest first</option>
+            <option value="price_low">Price: low to high</option>
+            <option value="price_high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+            <option value="popular">Best selling</option>
+            <option value="name">Name A–Z</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="product-grid" id="catalogGrid"></div>
+      <div class="pagination" id="catalogPagination"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/products.js' %}" defer></script>{% endblock %}

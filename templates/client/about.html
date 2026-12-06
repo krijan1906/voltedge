@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="about-hero">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <nav class="breadcrumb"><a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>About</span></nav>
+        <span class="eyebrow">Our story</span>
+        <h1>Built for people who care about their gear.</h1>
+        <p>VoltEdge started with a simple frustration: buying electronics locally meant choosing between genuine products, fair prices and actual support. We decided to offer all three.</p>
+        <p style="margin-top:12px">Today we stock carefully selected laptops, components, audio and accessories — every item checked by our team, backed by authorised warranty and a support desk that answers like humans.</p>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="btn btn-primary" href="/products/">Explore the store</a>
+          <a class="btn btn-outline" href="/contact/">Talk to us</a>
+        </div>
+      </div>
+      <div class="about-image"><img src="/media/banners/promo-desktop.jpg" alt="A VoltEdge gaming and productivity setup" data-fallback="{% static 'img/placeholder.svg' %}"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head-center"><div><span class="eyebrow">What we stand for</span><h2>Three promises we don't compromise on</h2></div></div>
+    <div class="about-values">
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-shield"></use></svg></span><div><strong>Genuine stock only</strong><p>Authorised channels, serial-checked inventory and local warranty on every product we sell.</p></div></div>
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-dollar"></use></svg></span><div><strong>Honest pricing</strong><p>Clear prices, real discounts and no surprise fees at checkout. Shipping is free over {{ currency_symbol }}{{ free_shipping_threshold }}.</p></div></div>
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-headset"></use></svg></span><div><strong>Support that follows through</strong><p>From compatibility questions to warranty claims, you talk to the same team that ships your order.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="value-grid">
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-truck"></use></svg></span><div><strong>Fast dispatch</strong><p>Orders leave our warehouse within one business day, tracked door to door.</p></div></div>
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-refresh"></use></svg></span><div><strong>14-day returns</strong><p>Changed your mind? Return unused items in original packaging within 14 days.</p></div></div>
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-lock"></use></svg></span><div><strong>Secure checkout</strong><p>Cash on delivery and verified bank transfer. Card payments launch once a gateway is configured.</p></div></div>
+      <div class="value-card"><span class="value-icon"><svg class="icon"><use href="#i-users"></use></svg></span><div><strong>Real reviews</strong><p>Only verified customers can review, and every review is moderated before publishing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <span class="eyebrow" style="color:#7dd3fc">Ready when you are</span>
+        <h2>Find your next upgrade.</h2>
+        <p>Browse the catalog, save what you love and check out with COD or bank transfer.</p>
+      </div>
+      <div class="hero-actions"><a class="btn btn-primary btn-lg" href="/products/">Shop all products</a><a class="btn btn-ghost btn-lg" href="/contact/">Get advice</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

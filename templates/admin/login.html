@@ -1,0 +1,43 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Admin sign in · VoltEdge</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body class="admin-login-body">
+  {% include "partials/icons.html" %}
+  <main class="admin-login-card">
+    <div class="admin-login-brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/></svg></span>
+      <span class="admin-brand-text" style="color:#0b1220">Volt<span style="color:#2f63ff">Edge</span><small>Control room</small></span>
+    </div>
+    <h1>Admin sign in</h1>
+    <p>Restricted access for VoltEdge staff. Customers should use the <a href="/login/" style="color:#2f63ff;font-weight:600">storefront sign in</a>.</p>
+    <form id="adminLoginForm" class="admin-login" novalidate>
+      <div class="form-alert" hidden></div>
+      <div class="field">
+        <label for="adminEmail">Staff email</label>
+        <div class="input-icon"><svg class="icon"><use href="#i-mail"></use></svg>
+          <input type="email" id="adminEmail" name="email" autocomplete="username" placeholder="admin@voltedge.com" required autofocus></div>
+      </div>
+      <div class="field">
+        <label for="adminPassword">Password</label>
+        <div class="input-icon has-action"><svg class="icon"><use href="#i-lock"></use></svg>
+          <input type="password" id="adminPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
+          <button type="button" class="pw-toggle" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button></div>
+      </div>
+      <label class="checkline" style="margin:4px 0 18px"><input type="checkbox" name="remember" checked> Keep me signed in on this device</label>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:12px">Sign in to console <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+    </form>
+    <p class="admin-login-meta"><svg class="icon"><use href="#i-shield"></use></svg> Protected by session authentication · <a href="/">Back to store</a></p>
+  </main>
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+  <script src="{% static 'js/api.js' %}" defer></script>
+  <script src="{% static 'js/admin-login.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <div class="page-space">
+    <div class="page-title-row">
+      <div>
+        <nav class="breadcrumb"><a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg><a href="/cart/">Cart</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>Checkout</span></nav>
+        <h1>Secure checkout</h1>
+        <p>Confirm delivery details and choose how you'd like to pay.</p>
+      </div>
+      <span class="badge badge-success"><svg class="icon"><use href="#i-lock"></use></svg> Encrypted session</span>
+    </div>
+
+    <div id="checkoutRoot">
+      <div class="checkout-layout">
+        <div class="checkout-main" id="checkoutMain">
+          <div class="checkout-card"><div class="loading-row"><span class="spinner"></span> Preparing checkout…</div></div>
+        </div>
+        <aside class="checkout-summary" id="checkoutSummary"></aside>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/checkout.js' %}" defer></script>{% endblock %}

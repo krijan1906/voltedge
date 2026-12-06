@@ -1,0 +1,58 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>{{ page_title|default:"Account" }} · {{ site_name }}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="auth-body" data-page="{% block auth_page %}auth{% endblock %}">
+  {% include "partials/icons.html" %}
+  <div class="auth-shell">
+    <aside class="auth-visual">
+      <div class="auth-visual-bg" aria-hidden="true"></div>
+      <div class="auth-visual-inner">
+        <a class="brand brand-light" href="/">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/></svg></span>
+          <span class="brand-text">Volt<span>Edge</span></span>
+        </a>
+        <div class="auth-visual-copy">
+          <span class="eyebrow">{% block visual_eyebrow %}Premium electronics{% endblock %}</span>
+          <h2>{% block visual_title %}Gear that keeps up with your ambition.{% endblock %}</h2>
+          <p>{% block visual_text %}Flagship devices, honest pricing and real human support — all in one place.{% endblock %}</p>
+          <ul class="auth-points">
+            <li><svg class="icon"><use href="#i-shield"></use></svg> Authorised warranty on every order</li>
+            <li><svg class="icon"><use href="#i-truck"></use></svg> Fast, tracked delivery</li>
+            <li><svg class="icon"><use href="#i-refresh"></use></svg> 14-day hassle-free returns</li>
+          </ul>
+        </div>
+        <div class="auth-visual-foot">
+          <div class="auth-rating">
+            <div class="stars" aria-label="Rated 4.9 out of 5">★★★★★</div>
+            <span>4.9 / 5 from 2,400+ customers</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-panel-top">
+        <a class="auth-back" href="/"><svg class="icon"><use href="#i-chevron-left"></use></svg> Back to store</a>
+        <span class="auth-secure"><svg class="icon"><use href="#i-lock"></use></svg> Secure session</span>
+      </div>
+      <div class="auth-card">
+        {% block auth_content %}{% endblock %}
+      </div>
+      <p class="auth-copyright">© {{ current_year }} {{ site_name }} Electronics · <a href="/contact/">Need help?</a></p>
+    </main>
+  </div>
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+  <script src="{% static 'js/api.js' %}" defer></script>
+  <script src="{% static 'js/auth.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>Brands</span></nav>
+    <div class="page-hero-row">
+      <div><h1>Brands we carry</h1><p>Authorised stock from the names you trust, with local warranty support.</p></div>
+      <a class="btn btn-outline btn-sm" href="/products/">Shop all products</a>
+    </div>
+  </div>
+</section>
+<div class="container page-space">
+  <div class="brand-page-grid" id="brandPageGrid">
+    <div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:150px"></div>
+    <div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:150px"></div>
+    <div class="skeleton" style="height:150px"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/brands.js' %}" defer></script>{% endblock %}

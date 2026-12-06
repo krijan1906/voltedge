@@ -1,0 +1,17 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="admin-page-head">
+  <div><h2>Product reviews</h2><p>Moderate customer feedback before it appears on the storefront.</p></div>
+</div>
+<div class="admin-toolbar">
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="reviewSearch" placeholder="Search product or review text…" autocomplete="off"></div>
+  <select class="select" id="filterReviewStatus" aria-label="Filter review status">
+    <option value="">All reviews</option><option value="0">Awaiting moderation</option><option value="1">Published</option>
+  </select>
+  <button type="button" class="btn btn-outline btn-sm" id="resetReviews">Reset</button>
+  <div class="spacer"></div><span class="small muted" id="reviewCount">Loading…</span>
+</div>
+<section class="panel"><div class="panel-body tight" id="reviewsTable"><div class="loading-row"><span class="spinner"></span> Loading reviews…</div></div><div id="reviewsPagination"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-reviews.js' %}" defer></script>{% endblock %}

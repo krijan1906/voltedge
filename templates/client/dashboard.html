@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <div class="dash-user" id="dashUser">
+        <span class="avatar">V</span>
+        <div><strong>Loading…</strong><span>Fetching account</span></div>
+      </div>
+      <nav class="dash-nav" aria-label="Account navigation">
+        <a href="/dashboard/?tab=overview" data-dash-tab="overview"><svg class="icon"><use href="#i-grid"></use></svg> Overview</a>
+        <a href="/dashboard/?tab=orders" data-dash-tab="orders"><svg class="icon"><use href="#i-box"></use></svg> My orders</a>
+        <a href="/dashboard/?tab=wishlist" data-dash-tab="wishlist"><svg class="icon"><use href="#i-heart"></use></svg> Wishlist</a>
+        <a href="/dashboard/?tab=addresses" data-dash-tab="addresses"><svg class="icon"><use href="#i-map-pin"></use></svg> Addresses</a>
+        <a href="/dashboard/?tab=profile" data-dash-tab="profile"><svg class="icon"><use href="#i-user"></use></svg> Profile</a>
+        <a href="/dashboard/?tab=security" data-dash-tab="security"><svg class="icon"><use href="#i-lock"></use></svg> Security</a>
+        <button type="button" class="logout-link" data-logout><svg class="icon"><use href="#i-logout"></use></svg> Sign out</button>
+      </nav>
+    </aside>
+    <main class="dash-main" id="dashMain">
+      <div class="dash-section"><div class="loading-row"><span class="spinner"></span> Loading your dashboard…</div></div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}" defer></script>{% endblock %}
