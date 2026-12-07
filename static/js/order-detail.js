@@ -37,6 +37,9 @@
     const canCancel = order.can_cancel;
     const payment = order.payments && order.payments[0];
     const instructions = payment && payment.instructions;
+    const online = order.payment_method === "card";
+    const onlinePending = online && order.payment_status !== "paid" &&
+      ["pending", "confirmed"].includes(order.status);
     root.innerHTML =
       '<div class="page-title-row"><div><nav class="breadcrumb"><a href="/">Home</a><svg class="icon"><use href="#i-chevron-right"></use></svg>' +
       '<a href="/dashboard/?tab=orders">My orders</a><svg class="icon"><use href="#i-chevron-right"></use></svg><span>' + escapeHtml(order.number) + "</span></nav>" +
@@ -73,6 +76,11 @@
         ? '<div class="form-alert info" style="margin-top:10px"><svg class="icon"><use href="#i-bank"></use></svg><span>' + escapeHtml(instructions) +
           "<br>Reference: <strong>" + escapeHtml(order.number) + "</strong></span></div>"
         : "") +
+      (onlinePending
+        ? '<div class="form-alert info" style="margin-top:10px"><svg class="icon"><use href="#i-credit-card"></use></svg><span>' +
+          escapeHtml(instructions || "Complete your eSewa payment to confirm this order.") +
+          '<br><button type="button" class="btn btn-primary btn-sm" id="payEsewa" style="margin-top:10px">Pay with eSewa</button></span></div>'
+        : "") +
       '<div class="summary-divider"></div>' +
       '<div class="summary-row"><span>Subtotal</span><strong>' + money(order.subtotal) + "</strong></div>" +
       '<div class="summary-row"><span>Shipping</span><strong>' + (Number(order.shipping_fee) === 0 ? "Free" : money(order.shipping_fee)) + "</strong></div>" +
@@ -83,6 +91,10 @@
 
     const print = qs("#printOrder");
     if (print) print.addEventListener("click", () => window.print());
+    const pay = qs("#payEsewa");
+    if (pay) pay.addEventListener("click", async () => {
+      try { await VE.startEsewaPayment(order.number, pay); } catch (_) { /* toast already shown */ }
+    });
     const cancel = qs("#cancelOrder");
     if (cancel) cancel.addEventListener("click", async () => {
       const ok = await VE.confirm({ title: "Cancel this order?", text: "Stock will be returned and any pending payment will be voided.", confirm: "Cancel order", danger: true });

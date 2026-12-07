@@ -3,7 +3,7 @@
   "use strict";
   const VE = window.VE;
   const { qs, escapeHtml, money, formatDate, statusBadge, toast, debounce } = VE;
-  const PAY = { cod: "COD", bank_transfer: "Bank", card: "Card" };
+  const PAY = { cod: "COD", bank_transfer: "Bank", card: "eSewa" };
 
   function query(page) {
     const params = new URLSearchParams();

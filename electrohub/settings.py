@@ -208,6 +208,30 @@ BANK_TRANSFER_DETAILS = os.getenv(
     "Account no: 0123456789012 · SWIFT: EVBKNPKA",
 )
 
+# ---------------------------------------------------------------------------
+# eSewa payment gateway (Nepal)
+#
+# Sandbox mode uses eSewa's public test merchant credentials and does not move
+# real money.  Live mode requires merchant onboarding; eSewa charges standard
+# merchant fees for live transactions.  The storefront is priced in USD, so the
+# gateway amount is converted to NPR for the eSewa checkout.
+# ---------------------------------------------------------------------------
+ESEWA_MODE = os.getenv("ESEWA_MODE", "sandbox").strip().lower()
+ESEWA_ENABLED = env_bool("ESEWA_ENABLED", DEBUG and ESEWA_MODE == "sandbox")
+ESEWA_PRODUCT_CODE = os.getenv(
+    "ESEWA_PRODUCT_CODE", "EPAYTEST" if ESEWA_MODE == "sandbox" else ""
+).strip()
+ESEWA_SECRET_KEY = os.getenv(
+    "ESEWA_SECRET_KEY", "8gBm/:&EnhH.1/q" if ESEWA_MODE == "sandbox" else ""
+).strip()
+ESEWA_FORM_URL = os.getenv(
+    "ESEWA_FORM_URL",
+    "https://rc-epay.esewa.com.np/api/epay/main/v2/form"
+    if ESEWA_MODE == "sandbox"
+    else "https://epay.esewa.com.np/api/epay/main/v2/form",
+).strip()
+ESEWA_USD_TO_NPR_RATE = os.getenv("ESEWA_USD_TO_NPR_RATE", "138.00").strip()
+
 OTP_LENGTH = 4
 OTP_EXPIRY_MINUTES = int(os.getenv("OTP_EXPIRY_MINUTES", "5"))
 OTP_RESEND_COOLDOWN_SECONDS = int(os.getenv("OTP_RESEND_COOLDOWN_SECONDS", "60"))

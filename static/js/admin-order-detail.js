@@ -84,7 +84,7 @@
       '<div class="field"><label for="adminNote">Internal note</label><textarea class="textarea" id="adminNote" rows="3" maxlength="2000" placeholder="Visible to staff only">' + escapeHtml(o.admin_note || "") + "</textarea></div>" +
       '<button type="submit" class="btn btn-primary" style="width:100%" ' + (allowed.length ? "" : "disabled") + '>Update order</button></form></div></section>' +
 
-      '<section class="panel"><div class="panel-head"><div><h3>Payment</h3><p>Manual staff verification</p></div></div><div class="panel-body">' +
+      '<section class="panel"><div class="panel-head"><div><h3>Payment</h3><p>eSewa is verified automatically; COD and bank transfers are manual</p></div></div><div class="panel-body">' +
       '<div class="summary-lines" style="margin-bottom:14px">' +
       "<div><span>Method</span><strong>" + escapeHtml(payment ? payment.method_label : o.payment_method) + "</strong></div>" +
       "<div><span>Status</span><strong>" + statusBadge(o.payment_status) + "</strong></div>" +

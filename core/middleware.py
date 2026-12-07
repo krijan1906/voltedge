@@ -16,7 +16,7 @@ class SecurityHeadersMiddleware:
         "connect-src 'self'; "
         "frame-ancestors 'none'; "
         "base-uri 'self'; "
-        "form-action 'self'"
+        "form-action 'self' https://rc-epay.esewa.com.np https://epay.esewa.com.np"
     )
 
     def __init__(self, get_response):

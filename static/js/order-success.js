@@ -9,11 +9,13 @@
   const root = qs("#orderSuccessRoot");
   if (!root) return;
   const number = root.dataset.number;
-  const METHOD_LABELS = { cod: "Cash on delivery", bank_transfer: "Bank transfer", card: "Card" };
+  const METHOD_LABELS = { cod: "Cash on delivery", bank_transfer: "Bank transfer", card: "eSewa" };
 
   function render(order) {
     const paid = order.payments && order.payments.find((p) => p.status === "paid");
     const bank = order.payment_method === "bank_transfer";
+    const online = order.payment_method === "card";
+    const paymentState = new URLSearchParams(window.location.search).get("payment");
     const instructions = order.payments && order.payments[0] && order.payments[0].instructions;
     root.innerHTML = '<div class="success-card">' +
       '<div class="success-head"><div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div>' +
@@ -33,6 +35,17 @@
         ? '<div class="form-alert info" style="margin-bottom:20px"><svg class="icon"><use href="#i-bank"></use></svg><span><strong>Complete your bank transfer.</strong><br>' +
           escapeHtml(paid ? "" : instructions || "Our team will email transfer details shortly.") +
           "<br>Use your order number <strong>" + escapeHtml(order.number) + "</strong> as the payment reference.</span></div>"
+        : "") +
+
+      (online && !paid
+        ? '<div class="form-alert info" style="margin-bottom:20px"><svg class="icon"><use href="#i-credit-card"></use></svg><span><strong>' +
+          (paymentState === "failed" ? "eSewa payment was not completed." : "Complete your eSewa payment.") +
+          "</strong><br>" + escapeHtml(instructions || "Pay securely through eSewa to confirm this order.") +
+          '<br><button type="button" class="btn btn-primary btn-sm" id="payEsewa" style="margin-top:10px">Pay with eSewa</button></span></div>'
+        : "") +
+
+      (paymentState === "success" && paid
+        ? '<div class="form-alert" style="margin-bottom:20px"><svg class="icon"><use href="#i-check"></use></svg><span><strong>Payment received.</strong><br>eSewa confirmed this payment automatically.</span></div>'
         : "") +
 
       '<h3 style="font-size:15px;margin-bottom:12px">Items in this order</h3>' +
@@ -59,6 +72,10 @@
       "</div></div>";
     const print = qs("#printOrder");
     if (print) print.addEventListener("click", () => window.print());
+    const pay = qs("#payEsewa");
+    if (pay) pay.addEventListener("click", async () => {
+      try { await VE.startEsewaPayment(order.number, pay); } catch (_) { /* toast already shown */ }
+    });
     VE.updateCartBadge();
   }
 

@@ -58,7 +58,22 @@ class Payment(TimeStampedModel):
                 f"{settings.BANK_TRANSFER_DETAILS}. Add the reference {self.order.number} to the "
                 "transfer and contact support. The order is marked paid only after the payment is verified."
             )
-        return "Online card payments are not enabled on this deployment."
+        if self.method == "card":
+            from payments.esewa import is_configured, npr_amount
+
+            if self.status == self.STATUS_PAID:
+                reference = self.gateway_reference or self.reference
+                suffix = f" Transaction reference: {reference}." if reference else ""
+                return f"Paid through eSewa.{suffix}"
+            if not is_configured():
+                return "Online eSewa payments are not enabled on this deployment."
+            amount = format(npr_amount(self.order.total), ".2f")
+            return (
+                f"Pay NPR {amount} securely through eSewa. The order is marked paid only "
+                "after eSewa confirms the transaction. Use the Pay with eSewa button if the "
+                "payment was not completed."
+            )
+        return "Choose a valid payment method."
 
     def mark_paid(self, reference="", gateway_reference=""):
         from django.utils import timezone

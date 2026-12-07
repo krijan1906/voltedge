@@ -23,7 +23,7 @@ class AccountBlocked(APIException):
 
 class PaymentGatewayUnavailable(APIException):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
-    default_detail = "The online card gateway is not configured. Please choose cash on delivery or bank transfer."
+    default_detail = "The online payment gateway is not configured. Please choose cash on delivery or bank transfer."
     default_code = "gateway_not_configured"
 
 

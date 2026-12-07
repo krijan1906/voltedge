@@ -86,6 +86,42 @@
   VE.put = (path, body) => request(path, { method: "PUT", body: body || {} });
   VE.del = (path) => request(path, { method: "DELETE" });
   VE.firstError = firstError;
+
+  function submitForm(action, fields) {
+    if (!action) throw new Error("Payment gateway action is missing.");
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = action;
+    form.style.display = "none";
+    Object.keys(fields || {}).forEach((name) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = String(fields[name]);
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  }
+
+  async function startEsewaPayment(orderNumber, button) {
+    if (button) setLoading(button, true, "Opening eSewa...");
+    try {
+      const data = await request(
+        "/api/payments/order/" + encodeURIComponent(orderNumber) + "/esewa/",
+        { method: "POST", body: {} }
+      );
+      if (!data.payment_gateway) throw new Error("eSewa did not return a payment form.");
+      submitForm(data.payment_gateway.action, data.payment_gateway.fields);
+    } catch (err) {
+      if (button) setLoading(button, false);
+      toast(err.message || "Could not start the eSewa payment.", "error");
+      throw err;
+    }
+  }
+
+  VE.submitForm = submitForm;
+  VE.startEsewaPayment = startEsewaPayment;
   VE.getCookie = getCookie;
   VE.getCsrfToken = () => getCookie("csrftoken");
 

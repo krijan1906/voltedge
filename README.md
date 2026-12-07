@@ -56,8 +56,10 @@ OTP safeguards:
 ### Payments
 
 - Cash on delivery and bank transfer are real pending/manual-verification flows.
-- Staff explicitly mark payments paid or refunded after verification.
-- The card option is intentionally unavailable and returns `503 gateway_not_configured`; no fake client-side success is generated.
+- Staff explicitly mark COD/bank payments paid or refunded after verification.
+- eSewa v2 online payments are integrated for Nepal. The default `sandbox` mode is free to test and moves no real money.
+- The server builds a signed eSewa form; the merchant secret never reaches the browser. eSewa's signed success callback is verified for signature, order number, product code, complete status, and NPR amount before the order is marked paid.
+- The catalog is priced in USD and eSewa settles in NPR, so checkout shows and sends the configured conversion (`ESEWA_USD_TO_NPR_RATE`). Live eSewa use requires merchant onboarding and standard eSewa merchant fees.
 
 ---
 
@@ -92,7 +94,7 @@ final project/
 ├── products/                # Catalog, reviews, product APIs
 ├── cart/                    # Cart and wishlist APIs
 ├── orders/                  # Orders, stock transactions, inventory history
-├── payments/                # COD/bank-transfer payment records
+├── payments/                # COD/bank/eSewa payment records and gateway adapter
 ├── core/                    # Shared models, home/chrome/config/contact APIs,
 │                            # middleware, seed command, test helpers
 ├── templates/
@@ -149,6 +151,12 @@ DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 CSRF_TRUSTED_ORIGINS=http://127.0.0.1:8000,http://localhost:8000
 SITE_URL=http://127.0.0.1:8000
+
+# Free eSewa sandbox. Public test credentials are built into settings.
+# For live, set ESEWA_PRODUCT_CODE, ESEWA_SECRET_KEY and ESEWA_FORM_URL.
+ESEWA_ENABLED=True
+ESEWA_MODE=sandbox
+ESEWA_USD_TO_NPR_RATE=138.00
 
 DB_NAME=electrohub
 DB_USER=root
@@ -288,8 +296,12 @@ All APIs are session-authenticated JSON endpoints. CSRF protection applies to st
 | GET | `/api/orders/` | Customer order list |
 | GET | `/api/orders/<number>/` | Order tracking detail |
 | POST | `/api/orders/<number>/cancel/` | Customer cancellation and stock restore |
+| GET | `/api/payments/gateway/` | Public eSewa availability, mode and NPR rate |
 | GET | `/api/payments/order/<number>/` | Payment state/instructions |
 | POST | `/api/payments/order/<number>/select/` | Select payment method |
+| POST | `/api/payments/order/<number>/esewa/` | Build/retry the signed eSewa payment form |
+| GET | `/api/payments/esewa/success/<number>/` | eSewa browser callback; verifies signature and marks paid |
+| GET | `/api/payments/esewa/failure/<number>/` | eSewa cancellation/failure return |
 
 ### Staff console
 
@@ -322,7 +334,8 @@ All APIs are session-authenticated JSON endpoints. CSRF protection applies to st
 - Customer endpoints require an active, verified account.
 - Every order/address/wishlist query is scoped to the signed-in user.
 - Order creation and cancellation use database row locks and transactions.
-- Card payments fail explicitly instead of pretending to succeed.
+- eSewa payments are only confirmed through an HMAC-verified callback with an order, product-code and amount match; no client-side success path exists.
+- CSP allows form posts only to the eSewa payment endpoints in addition to the site itself.
 - Images are validated by size, extension, and actual content with Pillow before storage.
 - Uploaded SVGs and disguised invalid files are rejected.
 - Strict CSP ships with `script-src 'self'`; no inline scripts or inline event handlers.
@@ -376,9 +389,8 @@ A verified run of the full suite passes **90 tests**.
 9. Back up the database and uploaded media regularly.
 10. Change or remove all demo accounts and demo content.
 11. Put a TLS-terminating reverse proxy in front of the application and keep `SECURE_PROXY_SSL_HEADER` aligned with that proxy in production.
-12. Monitor SMTP failures, OTP delivery errors, and inventory history.
-
-The card gateway is deliberately not configured. Adding a real gateway requires a server-side provider integration; no client-side card success path exists.
+12. For live eSewa, set `ESEWA_MODE=live`, replace the sandbox product code and secret with merchant credentials, keep `ESEWA_ENABLED=True`, set the current `ESEWA_USD_TO_NPR_RATE`, and make `SITE_URL` the public HTTPS domain. Sandbox test credentials are public and must never be used for live payments.
+13. Monitor SMTP failures, OTP delivery errors, eSewa callback failures, and inventory history.
 
 ---
 

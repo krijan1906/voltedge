@@ -8,6 +8,7 @@
   const { qs, qsa, escapeHtml, money, toast } = VE;
   let cart = null;
   let addresses = [];
+  let gateway = { enabled: false };
   let placing = false;
 
   function summaryHtml() {
@@ -28,7 +29,7 @@
       '<div class="summary-total"><span>Total due</span><strong>' + money(cart.total) + "</strong></div>" +
       (remaining > 0 ? '<p class="small muted" style="margin-bottom:12px">Add ' + money(remaining) + " more for free shipping.</p>" : "") +
       '<button type="button" class="btn btn-primary btn-lg btn-block" id="placeOrder">Place order <svg class="icon"><use href="#i-lock"></use></svg></button>' +
-      '<p class="secure-note" style="margin-top:12px"><svg class="icon"><use href="#i-shield"></use></svg> No card details are stored. COD and bank transfer are verified manually by our team.</p>' +
+      '<p class="secure-note" style="margin-top:12px"><svg class="icon"><use href="#i-shield"></use></svg> No card details are stored. eSewa handles online payments; COD and bank transfer are verified manually by our team.</p>' +
       '<a class="btn btn-outline btn-sm btn-block" href="/cart/" style="margin-top:12px">Back to cart</a></div>';
   }
 
@@ -44,6 +45,15 @@
   function mainHtml() {
     const hasAddresses = addresses.length > 0;
     const newChecked = hasAddresses ? "" : " checked";
+    const online = !!(gateway && gateway.enabled);
+    const gatewayBadge = gateway && gateway.mode === "sandbox" ? "Sandbox" : "Online";
+    const rate = Number(gateway.usd_to_npr_rate || 0);
+    const nprTotal = rate > 0 && cart ? Number(cart.total) * rate : 0;
+    const gatewayNote = online && nprTotal > 0
+      ? '<p class="small muted" style="margin:8px 0 0">eSewa charges in NPR. Estimated amount: <strong>NPR ' +
+        nprTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        "</strong> (1 USD = NPR " + rate.toFixed(2) + ").</p>"
+      : "";
     return '<section class="checkout-card"><h2><span class="step-num">1</span> Delivery address</h2>' +
       '<div class="payment-options" id="addressOptions">' +
       addresses.map(addressOption).join("") +
@@ -70,11 +80,15 @@
       '<label class="payment-option"><input type="radio" name="paymentMethod" value="bank_transfer">' +
       '<span class="pay-icon"><svg class="icon"><use href="#i-bank"></use></svg></span>' +
       "<div><strong>Bank transfer</strong><span>Transfer to our account. We verify the reference before dispatch.</span></div></label>" +
-      '<label class="payment-option disabled" title="Online card payments are not configured yet">' +
-      '<input type="radio" name="paymentMethod" value="card" disabled>' +
-      '<span class="pay-icon"><svg class="icon"><use href="#i-credit-card"></use></svg></span>' +
-      "<div><strong>Card payment <span class='badge'>Coming soon</span></strong><span>The online gateway is not configured. Use COD or bank transfer.</span></div></label>" +
-      "</div></section>" +
+      (online
+        ? '<label class="payment-option"><input type="radio" name="paymentMethod" value="card">' +
+          '<span class="pay-icon"><svg class="icon"><use href="#i-credit-card"></use></svg></span>' +
+          "<div><strong>eSewa <span class='badge badge-success'>" + gatewayBadge + "</span></strong><span>Pay securely in NPR through eSewa. You will be redirected to complete the payment.</span></div></label>"
+        : '<label class="payment-option disabled" title="eSewa is not configured">' +
+          '<input type="radio" name="paymentMethod" value="card" disabled>' +
+          '<span class="pay-icon"><svg class="icon"><use href="#i-credit-card"></use></svg></span>' +
+          "<div><strong>eSewa</strong><span>The online gateway is not available. Use COD or bank transfer.</span></div></label>") +
+      "</div>" + gatewayNote + "</section>" +
 
       '<section class="checkout-card"><h2><span class="step-num">3</span> Order notes <span class="small muted" style="font-weight:400">(optional)</span></h2>' +
       '<div class="field"><label for="orderNotes">Delivery instructions</label>' +
@@ -138,7 +152,6 @@
     const errorBox = qs("#checkoutError");
     if (errorBox) { errorBox.hidden = true; errorBox.innerHTML = ""; }
     const method = (qs('input[name="paymentMethod"]:checked') || {}).value || "cod";
-    if (method === "card") { toast("Card payments are not available yet. Choose COD or bank transfer.", "warning"); return; }
 
     const mode = selectedAddressMode();
     let addressId = mode === "new" ? null : Number(mode);
@@ -161,6 +174,11 @@
       if (addressId) payload.address_id = addressId;
       else Object.assign(payload, addressData);
       const data = await VE.post("/api/orders/create/", payload);
+      if (data.payment_gateway) {
+        toast(data.detail || "Opening eSewa...", "success");
+        VE.submitForm(data.payment_gateway.action, data.payment_gateway.fields);
+        return;
+      }
       toast(data.detail || "Order placed.", "success");
       window.location.href = data.redirect || "/dashboard/?tab=orders";
     } catch (err) {
@@ -180,9 +198,14 @@
 
   async function boot() {
     try {
-      const results = await Promise.all([VE.get("/api/cart/"), VE.get("/api/auth/addresses/")]);
+      const results = await Promise.all([
+        VE.get("/api/cart/"),
+        VE.get("/api/auth/addresses/"),
+        VE.get("/api/payments/gateway/").catch(() => null),
+      ]);
       cart = results[0];
       addresses = Array.isArray(results[1]) ? results[1] : (results[1].results || []);
+      gateway = results[2] || { enabled: false };
       render();
     } catch (err) {
       if (err.status === 401 || err.status === 403) { VE.loginRedirect("/checkout/"); return; }

@@ -13,7 +13,7 @@ PAYMENT_CARD = "card"
 PAYMENT_METHOD_CHOICES = [
     (PAYMENT_COD, "Cash on delivery"),
     (PAYMENT_BANK, "Bank transfer"),
-    (PAYMENT_CARD, "Card (online gateway)"),
+    (PAYMENT_CARD, "eSewa (online payment)"),
 ]
 
 

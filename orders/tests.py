@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
 from cart.models import Cart
@@ -111,7 +111,38 @@ class OrderCheckoutTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("empty", str(response.data).lower())
 
-    def test_card_payment_returns_gateway_not_configured(self):
+    @override_settings(
+        ESEWA_ENABLED=True,
+        ESEWA_MODE="sandbox",
+        ESEWA_PRODUCT_CODE="EPAYTEST",
+        ESEWA_SECRET_KEY="8gBm/:&EnhH.1/q",
+        ESEWA_FORM_URL="https://rc-epay.esewa.com.np/api/epay/main/v2/form",
+        ESEWA_USD_TO_NPR_RATE="138.00",
+        SITE_URL="http://testserver",
+    )
+    def test_card_payment_creates_esewa_order_and_signed_form(self):
+        add_to_cart(self.user, self.product, 1)
+        response = self.place_order(payment_method="card")
+        self.assertEqual(response.status_code, 201, response.data)
+        order = Order.objects.get()
+        self.assertEqual(order.payment_method, "card")
+        payment = Payment.objects.get(order=order)
+        self.assertEqual(payment.method, "card")
+        self.assertEqual(payment.status, Payment.STATUS_PENDING)
+        form = response.data["payment_gateway"]
+        self.assertEqual(form["gateway"], "esewa")
+        self.assertEqual(form["currency"], "NPR")
+        self.assertEqual(form["amount"], "12418.62")
+        self.assertEqual(form["fields"]["transaction_uuid"], order.number)
+        self.assertEqual(form["fields"]["product_code"], "EPAYTEST")
+        self.assertTrue(form["fields"]["signature"])
+        self.assertEqual(
+            form["fields"]["success_url"],
+            f"http://testserver/api/payments/esewa/success/{order.number}/",
+        )
+
+    @override_settings(ESEWA_ENABLED=False)
+    def test_card_payment_returns_gateway_not_configured_when_disabled(self):
         add_to_cart(self.user, self.product, 1)
         response = self.place_order(payment_method="card")
         self.assertEqual(response.status_code, 503)
